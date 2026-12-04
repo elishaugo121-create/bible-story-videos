@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bible Story Videos — Every Story, Every Book</title>
+<meta name="description" content="Every book of the Bible, its stories and passages, each one ready to watch or request as a video.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1020">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --ink:#0b1020; --ink2:#121a33; --panel:#161f3d; --line:#27314f;
+  --gold:#d8b45a; --gold2:#f0d089; --paper:#f6f4ef; --muted:#8b97b8;
+  --green:#3ec98a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(1200px 600px at 50% -10%,#18224a 0%,var(--ink) 55%) no-repeat,var(--ink);
+  color:var(--paper);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;min-height:100vh;
+}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(11,16,32,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;gap:12px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0;text-decoration:none}
+.mark{width:40px;height:40px;border-radius:11px;background:linear-gradient(140deg,#1d2a55,#0e1631);border:1px solid #2d3a63;display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:800;font-size:17px;flex:0 0 auto}
+.bname{font-family:Georgia,"Times New Roman",serif;font-size:15px;font-weight:700;letter-spacing:.2px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btag{font-size:10.5px;color:var(--muted);letter-spacing:1.1px;text-transform:uppercase;margin-top:2px}
+.hbtn{border:1px solid var(--line);background:var(--panel);color:var(--paper);border-radius:9px;padding:8px 12px;font-size:12.5px;font-weight:600}
+.hbtn.on{background:var(--gold);color:#241c05;border-color:var(--gold)}
+
+/* hero */
+.hero{padding:34px 0 22px;text-align:center}
+.hero .k{color:var(--gold);font-size:11px;letter-spacing:2.6px;text-transform:uppercase;font-weight:700}
+.hero h1{font-family:Georgia,serif;font-size:31px;line-height:1.18;margin:10px auto 8px;max-width:22ch;letter-spacing:-.3px}
+.hero p{color:var(--muted);font-size:13.5px;max-width:46ch;margin:0 auto 16px;line-height:1.6}
+.stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 13px;font-size:12px;color:var(--muted)}
+.stat b{color:var(--paper);font-size:14px;margin-right:5px}
+.search{width:100%;max-width:560px;margin:0 auto;display:flex;gap:8px}
+.search input{flex:1;padding:13px 15px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--paper);font-size:14px}
+.search input::placeholder{color:#6f7ba0}
+.search button{padding:13px 18px;border-radius:11px;border:0;background:linear-gradient(140deg,var(--gold2),var(--gold));color:#241c05;font-weight:800;font-size:13.5px}
+
+/* tabs and filters */
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:14px 0 6px}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:20px;padding:7px 13px;font-size:12.5px;font-weight:600}
+.chip.on{background:var(--gold);color:#241c05;border-color:var(--gold)}
+.spacer{flex:1}
+select.booksel{background:var(--panel);color:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px;max-width:220px}
+
+/* verse card */
+.verse{background:linear-gradient(160deg,#182247,#111a35);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.verse h3{margin:0 0 8px;font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold)}
+.verse .txt{font-family:Georgia,serif;font-size:16px;line-height:1.65;color:#e9e6dc}
+.verse .ref{color:var(--muted);font-size:12px;margin-top:8px}
+.verse .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+/* book + story lists */
+.bookhead{display:flex;align-items:center;gap:10px;margin:24px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.bookhead h2{font-family:Georgia,serif;font-size:19px;margin:0;flex:1}
+.badge{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;padding:4px 8px;border-radius:6px;font-weight:800}
+.badge.ot{background:#2a2340;color:#c3a6f0}
+.badge.nt{background:#16323a;color:#7fd8c8}
+.badge.ready{background:rgba(62,201,138,.14);color:var(--green);border:1px solid rgba(62,201,138,.35)}
+.badge.req{background:rgba(216,180,90,.12);color:var(--gold);border:1px solid rgba(216,180,90,.3)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px;display:flex;flex-direction:column;gap:6px;transition:.15s}
+.card:hover{border-color:#3a4a7a;transform:translateY(-1px)}
+.card .t{font-size:14px;font-weight:700;line-height:1.3}
+.card .r{font-size:11.5px;color:var(--gold);letter-spacing:.3px;font-weight:600}
+.card .s{font-size:12.5px;color:var(--muted);line-height:1.5;flex:1}
+.card .act{display:flex;gap:7px;margin-top:4px}
+.mini{border:1px solid var(--line);background:#101830;color:var(--paper);border-radius:8px;padding:8px 10px;font-size:11.5px;font-weight:700;flex:1}
+.mini.play{background:linear-gradient(140deg,var(--gold2),var(--gold));color:#241c05;border:0}
+.mini.done{background:rgba(62,201,138,.14);color:var(--green);border-color:rgba(62,201,138,.3)}
+.bookbanner{background:linear-gradient(140deg,#1b2650,#131c38);border:1px solid #35427a;border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.bookbanner .i{flex:1;font-size:12.5px;color:#c9d2ea;line-height:1.5}
+.bookbanner .i b{display:block;font-size:13.5px;color:var(--paper);margin-bottom:2px}
+
+/* player */
+.scrim{position:fixed;inset:0;background:rgba(4,7,16,.82);z-index:90;display:none}
+.scrim.on{display:block}
+.modal{position:fixed;z-index:95;left:50%;top:50%;transform:translate(-50%,-50%);width:min(920px,94vw);max-height:92vh;overflow:auto;background:#0e1530;border:1px solid var(--line);border-radius:16px;display:none}
+.modal.on{display:block}
+.mhead{display:flex;align-items:center;gap:10px;padding:13px 15px;border-bottom:1px solid var(--line)}
+.mhead b{font-size:14px;flex:1;line-height:1.3}
+.mhead button{border:0;background:#1b2547;color:var(--paper);width:32px;height:32px;border-radius:8px;font-size:15px}
+.frame{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mbody{padding:15px}
+.mbody p{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 12px}
+.emptyp{margin:0;padding:38px 18px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.7}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);background:#1b2547;border:1px solid var(--line);color:var(--paper);padding:11px 16px;border-radius:10px;font-size:12.5px;font-weight:600;z-index:120;opacity:0;pointer-events:none;transition:.22s;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{margin-top:34px;padding:22px 0 34px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.7}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hrow">
+    <a class="brand" href="#" onclick="return false">
+      <div class="mark">✝</div>
+      <div style="min-width:0">
+        <div class="bname">Bible Story Videos</div>
+        <div class="btag">Every book · every story</div>
+      </div>
+    </a>
+    <button class="hbtn" id="btnList">My list <span id="listN">0</span></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="k">Watch the Bible, story by story</div>
+    <h1>Pick any story in the Bible and press play</h1>
+    <p>All 66 books, their major stories and passages, with the ones already filmed ready to watch. Anything you want next, request it and it goes into the production queue.</p>
+    <div class="stats" id="stats"></div>
+    <div class="search">
+      <input id="q" placeholder="Search a story, a book, or type a verse like John 3:16" autocomplete="off">
+      <button id="go">Search</button>
+    </div>
+  </section>
+
+  <div id="verseBox"></div>
+
+  <div class="toolbar">
+    <button class="chip on" data-t="All">All books</button>
+    <button class="chip" data-t="OT">Old Testament</button>
+    <button class="chip" data-t="NT">New Testament</button>
+    <div class="spacer"></div>
+    <button class="chip" id="chipReady">Ready to watch</button>
+    <select class="booksel" id="booksel"></select>
+  </div>
+
+  <div id="list"></div>
+
+  <footer>
+    <div>Every reference follows the standard chapter and verse numbering. Videos marked ready are finished and streaming.</div>
+    <div style="margin-top:6px">Bible text in the verse lookup is the King James Version, which is in the public domain.</div>
+  </footer>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<div class="modal" id="modal">
+  <div class="mhead"><b id="mtitle">Video</b><button id="mclose">✕</button></div>
+  <div class="frame" id="mframe"></div>
+  <div class="mbody" id="mbody"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+window.BIBLE_BOOKS=[{"name": "Genesis", "testament": "OT", "chapters": 50, "stories": [["Creation", "Genesis 1:1-2:3", "God speaks the heavens and the earth into being in six days."], ["The Garden of Eden", "Genesis 2:4-25", "Adam is formed from dust and given a garden and a companion."], ["The Fall", "Genesis 3", "The serpent tempts Eve, and sin enters the world."], ["Cain and Abel", "Genesis 4", "Two brothers bring offerings, and jealousy ends in murder."], ["Noah and the Flood", "Genesis 6-9", "God judges the earth but preserves Noah, his family and the animals."], ["The Rainbow Covenant", "Genesis 9:8-17", "God sets a bow in the sky as a promise never to flood the earth again."], ["The Tower of Babel", "Genesis 11:1-9", "Human pride scatters into many languages across the earth."], ["The Call of Abram", "Genesis 12:1-9", "God calls Abram out of Ur with a promise of blessing for all nations."], ["Abram and Sarai in Egypt", "Genesis 12:10-20", "Famine drives Abram to Egypt, where he fears for his life."], ["Melchizedek Blesses Abram", "Genesis 14", "Abram rescues Lot and meets the priest-king of Salem."], ["God's Covenant with Abram", "Genesis 15", "God promises countless descendants and counts Abram's faith as righteousness."], ["Hagar and Ishmael", "Genesis 16", "A servant bears a son, and the household learns patience."], ["Sodom and Gomorrah", "Genesis 18-19", "Abraham pleads for the cities, and fire falls on wickedness."], ["The Birth of Isaac", "Genesis 21", "The promised son arrives, and laughter fills Sarah's tent."], ["The Binding of Isaac", "Genesis 22", "Abraham's obedience is tested on Mount Moriah."], ["A Wife for Isaac", "Genesis 24", "A servant prays at a well and finds Rebekah."], ["Jacob and Esau", "Genesis 25:19-34", "Twin brothers trade a birthright for a bowl of stew."], ["Jacob's Ladder", "Genesis 28:10-22", "A fugitive dreams of angels ascending and descending."], ["Jacob, Leah and Rachel", "Genesis 29-30", "Fourteen years of labour buy two wives and a growing family."], ["Jacob Wrestles with God", "Genesis 32", "Jacob is renamed Israel after a night of struggle."], ["Joseph Sold by His Brothers", "Genesis 37", "A favourite son's coat and dreams lead to slavery."], ["Joseph in Egypt", "Genesis 39-41", "From prison to palace, Joseph interprets Pharaoh's dreams."], ["Joseph Forgives His Brothers", "Genesis 42-45", "Famine brings the brothers to Egypt and to mercy."], ["Israel Settles in Egypt", "Genesis 46-50", "A family of seventy becomes a nation in Goshen."]]}, {"name": "Exodus", "testament": "OT", "chapters": 40, "stories": [["Moses in the Bulrushes", "Exodus 1-2", "A baby hidden in a basket is raised in Pharaoh's house."], ["The Burning Bush", "Exodus 3-4", "God speaks from a bush that burns but does not consume."], ["The Plagues of Egypt", "Exodus 7-11", "Ten judgements fall until Pharaoh's resistance breaks."], ["The Passover", "Exodus 12", "Blood on the doorposts marks the night of deliverance."], ["Crossing the Red Sea", "Exodus 14", "The sea opens, and Israel walks through on dry ground."], ["Manna in the Wilderness", "Exodus 16", "Bread falls from heaven and quail fill the camp."], ["Water from the Rock", "Exodus 17", "Moses strikes the rock, and water pours out for a thirsty people."], ["Jethro's Advice", "Exodus 18", "Leadership is shared as judges are appointed over thousands."], ["The Ten Commandments", "Exodus 19-20", "God meets Moses on Sinai and gives the law."], ["The Golden Calf", "Exodus 32", "A nation turns to idolatry while Moses is on the mountain."], ["God's Glory in the Tabernacle", "Exodus 40", "A cloud covers the tent and glory fills the house."]]}, {"name": "Leviticus", "testament": "OT", "chapters": 27, "stories": [["The Offerings", "Leviticus 1-7", "God teaches Israel how sin is dealt with through sacrifice."], ["Nadab and Abihu", "Leviticus 10", "Strange fire brings sudden judgement to two priests."], ["The Day of Atonement", "Leviticus 16", "Once a year the high priest enters the holiest place."], ["The Year of Jubilee", "Leviticus 25", "Debts are cancelled and slaves released in the fiftieth year."]]}, {"name": "Numbers", "testament": "OT", "chapters": 36, "stories": [["The Census", "Numbers 1-4", "A fighting force is counted and the camp is ordered."], ["Rebellion at Kadesh", "Numbers 13-14", "Ten spies spread fear, and a generation turns back."], ["Korah's Rebellion", "Numbers 16", "The ground opens and swallows the rebels."], ["Water at Meribah", "Numbers 20", "Moses strikes the rock twice and loses the promised land."], ["The Bronze Serpent", "Numbers 21", "Looking at a lifted serpent brings healing to the bitten."], ["Balaam and the Donkey", "Numbers 22-24", "A hired curse becomes a blessing on Israel."], ["Caleb and Joshua Stand Firm", "Numbers 14:6-10", "Two spies trust God when the many refuse."], ["The Daughters of Zelophehad", "Numbers 27", "Five sisters win an inheritance by asking boldly."]]}, {"name": "Deuteronomy", "testament": "OT", "chapters": 34, "stories": [["The Shema", "Deuteronomy 6:4-9", "Love the Lord your God with all your heart."], ["Blessings and Curses", "Deuteronomy 27-28", "Two paths are set before the nation."], ["The Song of Moses", "Deuteronomy 32", "A farewell song of warning and faithfulness."], ["The Death of Moses", "Deuteronomy 34", "The prophet views the promised land and dies on Nebo."]]}, {"name": "Joshua", "testament": "OT", "chapters": 24, "stories": [["Rahab and the Spies", "Joshua 2", "A prostitute hides Israel's spies and saves her family."], ["Crossing the Jordan", "Joshua 3-4", "The river parts and twelve stones mark the crossing."], ["The Fall of Jericho", "Joshua 6", "Seven days of marching, and the walls collapse."], ["Achan's Sin", "Joshua 7", "Hidden spoils at Ai cost Israel a battle."], ["The Gibeonite Deception", "Joshua 9", "A treaty is made with a people who lied about their distance."], ["The Sun Stands Still", "Joshua 10", "Joshua commands the sun, and the day is lengthened."], ["Joshua's Farewell", "Joshua 24", "Choose today whom you will serve."]]}, {"name": "Judges", "testament": "OT", "chapters": 21, "stories": [["Othniel Delivers Israel", "Judges 3:7-11", "The first judge brings forty years of peace."], ["Ehud and the King", "Judges 3:12-30", "A left-handed man brings deliverance with a hidden blade."], ["Deborah and Barak", "Judges 4-5", "A prophetess and a general win a battle against chariots."], ["Gideon and the Fleece", "Judges 6", "A fearful man asks for signs and is called a mighty warrior."], ["Gideon's Three Hundred", "Judges 7", "A small army with trumpets routs the Midianites."], ["Jephthah's Vow", "Judges 11", "A rash promise to God brings sorrow to a daughter."], ["The Birth of Samson", "Judges 13", "A Nazirite is promised, set apart from the womb."], ["Samson and Delilah", "Judges 16", "A secret is traded for silver, and strength is shorn away."], ["Samson's Final Act", "Judges 16:23-31", "Blind and bound, he prays and the temple falls."], ["Micah's Idols", "Judges 17-18", "A household shrine becomes a stolen tribe's religion."], ["The Levite and the Concubine", "Judges 19-21", "Depravity spreads and Israel turns on itself."]]}, {"name": "Ruth", "testament": "OT", "chapters": 4, "stories": [["Naomi Returns Home", "Ruth 1", "A widow returns from Moab with a loyal daughter-in-law."], ["Ruth Gleans in the Field", "Ruth 2", "Hard work and kindness meet in a barley field."], ["Boaz Redeems Ruth", "Ruth 3-4", "A kinsman-redeemer restores a family line."], ["The Line of David", "Ruth 4:13-22", "A Moabite becomes great-grandmother to a king."]]}, {"name": "1 Samuel", "testament": "OT", "chapters": 31, "stories": [["Hannah's Prayer", "1 Samuel 1-2", "A barren woman asks for a son and gives him back to God."], ["Samuel Hears God's Voice", "1 Samuel 3", "A boy learns to answer when God calls."], ["The Ark Is Captured", "1 Samuel 4", "Israel loses the ark and Eli's house falls."], ["Israel Demands a King", "1 Samuel 8", "The people reject God's rule and ask for a monarchy."], ["Saul Is Anointed", "1 Samuel 9-10", "A lost donkey leads to a crown."], ["David and Goliath", "1 Samuel 17", "A shepherd boy faces a giant with five smooth stones."], ["Jonathan and David", "1 Samuel 18-20", "A prince loves a rival as his own soul."], ["David Spares Saul in the Cave", "1 Samuel 24", "Mercy returns evil with a cut cloak instead of a sword."], ["Abigail's Wisdom", "1 Samuel 25", "A quick-witted wife turns away a bloodbath."], ["The Witch of Endor", "1 Samuel 28", "A desperate king consults the dead and hears doom."], ["The Death of Saul", "1 Samuel 31", "The crown falls on Gilboa."]]}, {"name": "2 Samuel", "testament": "OT", "chapters": 24, "stories": [["David Crowned King", "2 Samuel 5", "The shepherd of Bethlehem takes Jerusalem."], ["The Ark Comes to Jerusalem", "2 Samuel 6", "David dances before the Lord with all his might."], ["God's Covenant with David", "2 Samuel 7", "A dynasty is promised that will never end."], ["David and Bathsheba", "2 Samuel 11-12", "Desire leads to adultery, murder and a prophet's rebuke."], ["Amnon and Tamar", "2 Samuel 13", "A family sin breaks brother against brother."], ["Absalom's Rebellion", "2 Samuel 15-18", "A son steals a kingdom and dies in an oak."], ["Mephibosheth at the Table", "2 Samuel 9", "Crippled grandson of a fallen king is shown kindness."], ["David's Census", "2 Samuel 24", "Pride counts the army and brings a plague."]]}, {"name": "1 Kings", "testament": "OT", "chapters": 22, "stories": [["Solomon's Wisdom", "1 Kings 3", "A young king asks for understanding and receives wealth too."], ["The Two Mothers", "1 Kings 3:16-28", "A sword reveals the true mother's love."], ["Solomon Builds the Temple", "1 Kings 6-8", "Glory fills the house of the Lord."], ["The Queen of Sheba", "1 Kings 10", "A queen tests a king and leaves astonished."], ["Solomon Turns Away", "1 Kings 11", "Many wives turn a wise heart to idols."], ["The Kingdom Divides", "1 Kings 12", "Rehoboam's harshness splits the nation in two."], ["Elijah and the Drought", "1 Kings 17", "Ravens feed a prophet by a brook."], ["The Widow of Zarephath", "1 Kings 17:8-24", "Oil and flour do not run out in famine."], ["Elijah on Mount Carmel", "1 Kings 18", "Fire falls and a nation bows."], ["The Still Small Voice", "1 Kings 19", "A worn prophet meets God in a whisper."], ["Naboth's Vineyard", "1 Kings 21", "A king's greed costs a man his life."]]}, {"name": "2 Kings", "testament": "OT", "chapters": 25, "stories": [["Elijah Taken to Heaven", "2 Kings 2", "Chariots of fire part two prophets."], ["Elisha's Miracles", "2 Kings 4", "Oil, a son and poisoned stew all become testimonies."], ["Naaman Healed", "2 Kings 5", "A commander dips seven times in the Jordan."], ["The Siege of Samaria", "2 Kings 6-7", "Famine ends overnight as enemies flee."], ["Elisha and the Chariots of Fire", "2 Kings 6:8-23", "The mountain is full of horses of fire."], ["Hezekiah and Sennacherib", "2 Kings 18-19", "An army is destroyed by an angel in the night."], ["Josiah's Reforms", "2 Kings 22-23", "A lost book of the law sparks national revival."], ["The Fall of Samaria", "2 Kings 17", "Assyria carries the north into exile."], ["The Fall of Jerusalem", "2 Kings 25", "Babylon burns the temple and the city falls."]]}, {"name": "1 Chronicles", "testament": "OT", "chapters": 29, "stories": [["The Genealogies", "1 Chronicles 1-9", "A nation remembers its roots from Adam onward."], ["The Ark Comes Up", "1 Chronicles 15-16", "Levites carry the ark with singing."], ["David Prepares for the Temple", "1 Chronicles 22", "A king gathers materials he will not use."]]}, {"name": "2 Chronicles", "testament": "OT", "chapters": 36, "stories": [["Solomon's Temple Dedication", "2 Chronicles 5-7", "Fire falls and the glory fills the house."], ["Asa's Reform", "2 Chronicles 14-15", "An army of a million is defeated by trust."], ["Jehoshaphat's Praise", "2 Chronicles 20", "Singers go before the army and victory comes."], ["Hezekiah's Passover", "2 Chronicles 30", "A broken nation is called back to worship."]]}, {"name": "Ezra", "testament": "OT", "chapters": 10, "stories": [["The Return from Exile", "Ezra 1-2", "Cyrus releases a people to rebuild."], ["The Foundation Is Laid", "Ezra 3", "Weeping and shouting mix at the temple site."], ["Ezra's Reform", "Ezra 9-10", "A scribe prays, and a people repent."]]}, {"name": "Nehemiah", "testament": "OT", "chapters": 13, "stories": [["Nehemiah Prays", "Nehemiah 1-2", "A cupbearer weeps, prays and asks a king."], ["Rebuilding the Wall", "Nehemiah 3-4", "Workers build with a tool in one hand and a sword in the other."], ["The Wall Is Finished", "Nehemiah 6-8", "Fifty-two days later the city is secure and the law is read."]]}, {"name": "Esther", "testament": "OT", "chapters": 10, "stories": [["Vashti Is Deposed", "Esther 1", "A queen refuses a king and loses her crown."], ["Esther Becomes Queen", "Esther 2", "An orphan girl is lifted to the palace."], ["Haman's Plot", "Esther 3-4", "A decree threatens every Jew in the empire."], ["Esther Approaches the King", "Esther 4-5", "If I perish, I perish."], ["Haman Is Hanged", "Esther 6-7", "Pride builds the gallows it dies on."], ["Purim Established", "Esther 8-10", "Deliverance becomes an annual feast of joy."]]}, {"name": "Job", "testament": "OT", "chapters": 42, "stories": [["Job's Loss", "Job 1-2", "Wealth, children and health vanish in a day."], ["Job's Lament", "Job 3", "Why was I born, asks a broken man."], ["The Friends' Counsel", "Job 4-31", "Three friends explain suffering wrongly."], ["Elihu Speaks", "Job 32-37", "A young voice reframes the argument."], ["God Answers Out of the Storm", "Job 38-41", "Where were you when I laid the foundation of the earth?"], ["Job's Restoration", "Job 42", "A man prays for his friends and is restored."]]}, {"name": "Psalms", "testament": "OT", "chapters": 150, "stories": [["Psalm 1: The Two Paths", "Psalm 1", "The righteous are like a tree by water."], ["Psalm 23: The Good Shepherd", "Psalm 23", "The Lord leads, restores and prepares a table."], ["Psalm 27: The Lord Is My Light", "Psalm 27", "Whom shall I fear?"], ["Psalm 51: A Broken Spirit", "Psalm 51", "Create in me a clean heart, O God."], ["Psalm 91: Under His Wings", "Psalm 91", "He who dwells in the shelter of the Most High rests."], ["Psalm 119: The Word", "Psalm 119", "Your word is a lamp to my feet."], ["Psalms of Ascent", "Psalms 120-134", "Pilgrim songs sung on the road to Jerusalem."]]}, {"name": "Proverbs", "testament": "OT", "chapters": 31, "stories": [["The Call of Wisdom", "Proverbs 1-4", "Wisdom cries aloud in the streets."], ["Wisdom and Folly", "Proverbs 9", "Two women invite the simple to two tables."], ["The Fear of the Lord", "Proverbs 3:1-12", "Trust in the Lord with all your heart."], ["The Virtuous Wife", "Proverbs 31:10-31", "Strength and dignity are her clothing."]]}, {"name": "Ecclesiastes", "testament": "OT", "chapters": 12, "stories": [["Everything Is Vapour", "Ecclesiastes 1-2", "All is vanity, says the Preacher."], ["A Time for Everything", "Ecclesiastes 3", "There is a season for every matter under heaven."], ["Remember Your Creator", "Ecclesiastes 12", "Fear God and keep his commandments."]]}, {"name": "Song of Solomon", "testament": "OT", "chapters": 8, "stories": [["The Wedding Song", "Song of Solomon 1-4", "Love celebrates the bride and the bridegroom."], ["Love Is Strong as Death", "Song of Solomon 8:6-7", "Many waters cannot quench love."]]}, {"name": "Isaiah", "testament": "OT", "chapters": 66, "stories": [["Isaiah's Vision", "Isaiah 6", "Holy, holy, holy is the Lord of hosts."], ["The Immanuel Promise", "Isaiah 7:10-16", "A virgin shall conceive and bear a son."], ["The Branch from Jesse", "Isaiah 11", "A shoot will rise from the stump of Jesse."], ["The Suffering Servant", "Isaiah 53", "He was wounded for our transgressions."], ["Comfort My People", "Isaiah 40", "Those who wait on the Lord renew their strength."], ["The Vineyard Song", "Isaiah 5", "A beloved vineyard yields wild grapes."], ["Hezekiah's Illness", "Isaiah 38", "Fifteen years are added to a life."], ["New Heavens and New Earth", "Isaiah 65-66", "Behold, I create new heavens and a new earth."]]}, {"name": "Jeremiah", "testament": "OT", "chapters": 52, "stories": [["The Call of Jeremiah", "Jeremiah 1", "Before you were born I set you apart."], ["The Potter's House", "Jeremiah 18", "A potter reshapes clay as a nation is reshaped."], ["The New Covenant", "Jeremiah 31", "I will write my law on their hearts."], ["Jeremiah in the Cistern", "Jeremiah 38", "A prophet is lowered into mud for telling the truth."], ["Letter to the Exiles", "Jeremiah 29", "Seek the welfare of the city where I sent you."], ["The Fall of Jerusalem", "Jeremiah 39", "The walls give way and the city is taken."]]}, {"name": "Lamentations", "testament": "OT", "chapters": 5, "stories": [["The City Weeps", "Lamentations 1-2", "Jerusalem sits alone like a widow."], ["Great Is Thy Faithfulness", "Lamentations 3", "His mercies are new every morning."]]}, {"name": "Ezekiel", "testament": "OT", "chapters": 48, "stories": [["The Vision of the Wheel", "Ezekiel 1", "Living creatures and wheels appear in the heavens."], ["The Watchman", "Ezekiel 3:16-27", "A prophet is appointed to warn."], ["God's Glory Departs", "Ezekiel 10", "The glory lifts from the temple."], ["The Valley of Dry Bones", "Ezekiel 37", "Can these bones live?"], ["A New Heart", "Ezekiel 36:22-32", "I will give you a new heart and a new spirit."], ["The Temple Vision", "Ezekiel 40-48", "A future house is measured and shown."]]}, {"name": "Daniel", "testament": "OT", "chapters": 12, "stories": [["The Fiery Furnace", "Daniel 3", "Three men refuse to bow and walk in fire."], ["Nebuchadnezzar's Dream", "Daniel 2", "A stone crushes a great image."], ["The Writing on the Wall", "Daniel 5", "Mene, mene, tekel, upharsin."], ["The Lion's Den", "Daniel 6", "A sealed den and a sleepless king."], ["The Seventy Weeks", "Daniel 9", "A timetable of redemption is revealed."], ["The King Humbled", "Daniel 4", "A king eats grass until he honours the Most High."]]}, {"name": "Hosea", "testament": "OT", "chapters": 14, "stories": [["Hosea's Marriage", "Hosea 1-3", "A prophet marries unfaithfulness to show God's love."], ["I Desire Mercy", "Hosea 6", "Steadfast love, not sacrifice."]]}, {"name": "Joel", "testament": "OT", "chapters": 3, "stories": [["The Day of the Lord", "Joel 2", "Rend your hearts, not your garments."]]}, {"name": "Amos", "testament": "OT", "chapters": 9, "stories": [["Amos the Shepherd", "Amos 1-2", "A herdsman is called to speak against injustice."], ["Let Justice Roll", "Amos 5", "Let justice roll down like waters."]]}, {"name": "Obadiah", "testament": "OT", "chapters": 1, "stories": [["The Judgment of Edom", "Obadiah 1", "Pride in the mountains does not save a nation."]]}, {"name": "Jonah", "testament": "OT", "chapters": 4, "stories": [["Jonah Flees", "Jonah 1", "A prophet sails the wrong way and a storm follows."], ["Nineveh Repents", "Jonah 3", "A city turns from evil in forty days."], ["Jonah's Anger", "Jonah 4", "A prophet sulks over mercy for a city."]]}, {"name": "Micah", "testament": "OT", "chapters": 7, "stories": [["The Bethlehem Prophecy", "Micah 5:2", "From Bethlehem shall come a ruler in Israel."], ["What the Lord Requires", "Micah 6:6-8", "Do justice, love mercy, walk humbly."]]}, {"name": "Nahum", "testament": "OT", "chapters": 3, "stories": [["The Fall of Nineveh", "Nahum 1-3", "A nation that plotted evil is judged."]]}, {"name": "Habakkuk", "testament": "OT", "chapters": 3, "stories": [["The Prophet's Question", "Habakkuk 1-2", "How long shall I cry, and you will not hear?"], ["The Just Shall Live by Faith", "Habakkuk 2:2-4", "Though it tarry, wait for it."]]}, {"name": "Zephaniah", "testament": "OT", "chapters": 3, "stories": [["The Great Day of the Lord", "Zephaniah 1", "The day of darkness and gloom arrives."]]}, {"name": "Haggai", "testament": "OT", "chapters": 2, "stories": [["Rebuild the House", "Haggai 1-2", "Is it time for you to dwell in your houses while this house lies waste?"]]}, {"name": "Zechariah", "testament": "OT", "chapters": 14, "stories": [["The Visions of Zechariah", "Zechariah 1-6", "Night visions speak of restoration."], ["Behold Your King", "Zechariah 9:9", "Your king comes to you, riding on a donkey."]]}, {"name": "Malachi", "testament": "OT", "chapters": 4, "stories": [["The Messenger Comes", "Malachi 3:1-5", "Behold, I send my messenger to prepare the way."]]}, {"name": "Matthew", "testament": "NT", "chapters": 28, "stories": [["The Birth of Jesus", "Matthew 1-2", "A virgin bears a son named Immanuel."], ["The Wise Men", "Matthew 2:1-12", "Eastern star-followers worship the child."], ["The Flight to Egypt", "Matthew 2:13-23", "A family escapes a jealous king."], ["The Baptism of Jesus", "Matthew 3", "The Spirit descends like a dove."], ["The Temptation", "Matthew 4:1-11", "Forty days of testing in the wilderness."], ["The Sermon on the Mount", "Matthew 5-7", "Blessed are the poor in spirit."], ["The Beatitudes", "Matthew 5:1-12", "Nine blessings open the kingdom."], ["The Lord's Prayer", "Matthew 6:9-13", "Our Father, who art in heaven."], ["Calming the Storm", "Matthew 8:23-27", "Even the winds and waves obey him."], ["Feeding the Five Thousand", "Matthew 14:13-21", "Five loaves and two fish feed a crowd."], ["Walking on Water", "Matthew 14:22-33", "Peter steps out, and fear sinks him."], ["Peter's Confession", "Matthew 16:13-20", "You are the Christ, the Son of the living God."], ["The Transfiguration", "Matthew 17:1-13", "His face shines like the sun."], ["The Rich Young Ruler", "Matthew 19:16-30", "A young man goes away sorrowful."], ["The Crucifixion", "Matthew 27", "The Son of God is crucified between thieves."], ["The Resurrection", "Matthew 28:1-10", "He is not here, he is risen."], ["The Great Commission", "Matthew 28:16-20", "Go and make disciples of all nations."]]}, {"name": "Mark", "testament": "NT", "chapters": 16, "stories": [["John the Baptist Prepares the Way", "Mark 1:1-8", "A voice cries in the wilderness."], ["Jesus Calls the Disciples", "Mark 1:16-20", "Follow me, and I will make you fishers of men."], ["The Paralytic Lowered Through the Roof", "Mark 2:1-12", "Four friends dig through a roof to reach Jesus."], ["The Man with the Withered Hand", "Mark 3:1-6", "A healing on the Sabbath sparks anger."], ["The Parable of the Sower", "Mark 4:1-20", "Seed falls on four kinds of ground."], ["Jairus' Daughter", "Mark 5:21-43", "A girl is raised and a woman is healed."], ["Feeding the Four Thousand", "Mark 8:1-10", "Compassion feeds a hungry crowd."], ["Blind Bartimaeus", "Mark 10:46-52", "A beggar shouts until he is heard."], ["The Triumphal Entry", "Mark 11:1-11", "Hosanna! Blessed is he who comes."], ["The Widow's Offering", "Mark 12:41-44", "Two coins given out of poverty."], ["Gethsemane", "Mark 14:32-42", "Not what I will, but what you will."], ["The Crucifixion", "Mark 15", "A centurion sees and believes."], ["The Empty Tomb", "Mark 16:1-8", "A young man in white announces resurrection."], ["The Ascension", "Mark 16:19-20", "The Lord is taken up into heaven."]]}, {"name": "Luke", "testament": "NT", "chapters": 24, "stories": [["The Annunciation", "Luke 1:26-38", "An angel greets a virgin in Nazareth."], ["Mary's Song", "Luke 1:46-56", "My soul magnifies the Lord."], ["The Birth of John", "Luke 1:57-80", "Zechariah's tongue is loosed in prophecy."], ["The Shepherds and the Angels", "Luke 2:8-20", "Glory to God in the highest."], ["Simeon and Anna", "Luke 2:22-38", "A light for revelation to the nations."], ["The Boy Jesus in the Temple", "Luke 2:41-52", "About my Father's business at twelve."], ["The Good Samaritan", "Luke 10:25-37", "A neighbour is whoever shows mercy."], ["Martha and Mary", "Luke 10:38-42", "One thing is necessary."], ["The Prodigal Son", "Luke 15:11-32", "A father runs to meet a returning son."], ["The Lost Sheep and Lost Coin", "Luke 15:1-10", "Heaven rejoices over one who is found."], ["The Rich Fool", "Luke 12:13-21", "A bigger barn does not buy a longer life."], ["The Rich Man and Lazarus", "Luke 16:19-31", "A great chasm is fixed between them."], ["The Ten Lepers", "Luke 17:11-19", "Only one returns to give thanks."], ["Zacchaeus", "Luke 19:1-10", "A tax collector climbs a tree and is called down."], ["The Widow's Son at Nain", "Luke 7:11-17", "A funeral becomes a homecoming."], ["The Road to Emmaus", "Luke 24:13-35", "Two walkers meet a stranger who is the Lord."], ["The Ascension", "Luke 24:44-53", "Blessing hands, ascending glory."]]}, {"name": "John", "testament": "NT", "chapters": 21, "stories": [["The Word Became Flesh", "John 1:1-18", "In the beginning was the Word."], ["The Lamb of God", "John 1:29-34", "Behold the Lamb who takes away sin."], ["The Wedding at Cana", "John 2:1-11", "Water becomes wine, the first sign."], ["Jesus Cleanses the Temple", "John 2:13-25", "Zeal for your house consumes me."], ["Nicodemus by Night", "John 3:1-21", "You must be born again."], ["The Woman at the Well", "John 4:1-42", "The water I give will never run dry."], ["The Healing at Bethesda", "John 5:1-15", "A man waits thirty-eight years by the pool."], ["The Bread of Life", "John 6:22-59", "I am the bread of life."], ["The Light of the World", "John 8:12-30", "I am the light of the world."], ["The Good Shepherd", "John 10:1-18", "I know my sheep and lay down my life."], ["The Raising of Lazarus", "John 11:1-44", "I am the resurrection and the life."], ["The Washing of Feet", "John 13:1-17", "A servant's towel and a basin."], ["The Vine", "John 15:1-17", "I am the vine, you are the branches."], ["The Crucifixion", "John 19", "It is finished."], ["Doubting Thomas", "John 20:19-31", "Blessed are those who have not seen and yet believe."], ["Breakfast by the Sea", "John 21:1-14", "A charcoal fire and a risen Lord."]]}, {"name": "Acts", "testament": "NT", "chapters": 28, "stories": [["The Ascension and Promise", "Acts 1", "You will receive power when the Spirit comes."], ["Pentecost", "Acts 2", "Tongues of fire and three thousand saved."], ["Peter and John at the Gate", "Acts 3", "Silver and gold I do not have, but what I have I give."], ["Ananias and Sapphira", "Acts 5", "A lie to the Spirit brings sudden death."], ["The Stoning of Stephen", "Acts 7", "The first martyr sees heaven open."], ["Philip and the Ethiopian", "Acts 8:26-40", "A chariot, a scroll and a baptism."], ["The Conversion of Saul", "Acts 9:1-19", "A persecutor is blinded and then called."], ["Peter's Vision", "Acts 10", "What God has cleansed, do not call common."], ["The Church at Antioch", "Acts 11:19-30", "Disciples are first called Christians here."], ["The Jerusalem Council", "Acts 15", "Grace decides what the law could not."], ["The Philippian Jailer", "Acts 16:16-40", "An earthquake opens doors and a heart."], ["Paul at the Areopagus", "Acts 17:16-34", "The unknown god is made known."], ["The Riot at Ephesus", "Acts 19:23-41", "A silversmith stirs a city over idols."], ["Eutychus Raised", "Acts 20:7-12", "A young man falls from a window and lives."], ["The Shipwreck", "Acts 27", "Storm, snake and a safe landing on Malta."], ["Paul in Rome", "Acts 28", "The gospel reaches the empire's capital."]]}, {"name": "Romans", "testament": "NT", "chapters": 16, "stories": [["Righteousness by Faith", "Romans 3-4", "All have sinned, and all may be justified."], ["Peace with God", "Romans 5", "While we were yet sinners, Christ died for us."], ["Life in the Spirit", "Romans 8", "Nothing can separate us from the love of God."], ["Israel and the Gentiles", "Romans 9-11", "The grafted branch and the kindness of God."], ["A Living Sacrifice", "Romans 12", "Present your bodies as a living sacrifice."]]}, {"name": "1 Corinthians", "testament": "NT", "chapters": 16, "stories": [["The Body of Christ", "1 Corinthians 12", "Many members, one body."], ["The Love Chapter", "1 Corinthians 13", "Faith, hope and love, the greatest being love."], ["The Resurrection Chapter", "1 Corinthians 15", "O death, where is your sting?"]]}, {"name": "2 Corinthians", "testament": "NT", "chapters": 13, "stories": [["The God of All Comfort", "2 Corinthians 1", "He comforts us in every affliction."], ["Treasure in Clay Jars", "2 Corinthians 4", "Power belongs to God, not to us."], ["My Grace Is Sufficient", "2 Corinthians 12", "Strength is made perfect in weakness."]]}, {"name": "Galatians", "testament": "NT", "chapters": 6, "stories": [["Freedom in Christ", "Galatians 5", "For freedom Christ has set us free."], ["The Fruit of the Spirit", "Galatians 5:16-26", "Love, joy, peace, patience and more."]]}, {"name": "Ephesians", "testament": "NT", "chapters": 6, "stories": [["One New Humanity", "Ephesians 2", "By grace you have been saved through faith."], ["The Armour of God", "Ephesians 6:10-20", "Stand firm in the whole armour of God."]]}, {"name": "Philippians", "testament": "NT", "chapters": 4, "stories": [["The Mind of Christ", "Philippians 2:1-11", "He humbled himself to the point of death."], ["Rejoice Always", "Philippians 4:4-9", "The peace that passes understanding."]]}, {"name": "Colossians", "testament": "NT", "chapters": 4, "stories": [["The Supremacy of Christ", "Colossians 1:15-23", "He is the image of the invisible God."]]}, {"name": "1 Thessalonians", "testament": "NT", "chapters": 5, "stories": [["The Return of the Lord", "1 Thessalonians 4:13-18", "The dead in Christ will rise first."]]}, {"name": "2 Thessalonians", "testament": "NT", "chapters": 3, "stories": [["Stand Firm", "2 Thessalonians 2", "Do not be shaken by false reports."]]}, {"name": "1 Timothy", "testament": "NT", "chapters": 6, "stories": [["Sound Doctrine", "1 Timothy 4", "Train yourself for godliness."]]}, {"name": "2 Timothy", "testament": "NT", "chapters": 4, "stories": [["Guard the Deposit", "2 Timothy 1-2", "Fan into flame the gift of God."], ["I Have Finished the Race", "2 Timothy 4:6-8", "The crown of righteousness awaits."]]}, {"name": "Titus", "testament": "NT", "chapters": 3, "stories": [["Grace Teaches Us", "Titus 2:11-14", "The grace of God has appeared."]]}, {"name": "Philemon", "testament": "NT", "chapters": 1, "stories": [["Onesimus Received", "Philemon 1", "A runaway slave returns as a brother."]]}, {"name": "Hebrews", "testament": "NT", "chapters": 13, "stories": [["The Great High Priest", "Hebrews 4:14-5:10", "We have a priest who sympathises with us."], ["The Hall of Faith", "Hebrews 11", "By faith the ancients were commended."], ["Run the Race", "Hebrews 12:1-3", "Fix your eyes on Jesus."]]}, {"name": "James", "testament": "NT", "chapters": 5, "stories": [["Faith and Works", "James 2:14-26", "Faith without works is dead."], ["Taming the Tongue", "James 3:1-12", "A small fire sets a forest ablaze."], ["Draw Near to God", "James 4:1-10", "Humble yourself and he will lift you."]]}, {"name": "1 Peter", "testament": "NT", "chapters": 5, "stories": [["A Living Hope", "1 Peter 1:3-9", "An inheritance that cannot fade."], ["Suffering and Glory", "1 Peter 4:12-19", "Do not be surprised at the fiery trial."]]}, {"name": "2 Peter", "testament": "NT", "chapters": 3, "stories": [["The Day of the Lord", "2 Peter 3", "The heavens will pass away with a roar."]]}, {"name": "1 John", "testament": "NT", "chapters": 5, "stories": [["God Is Light", "1 John 1:5-2:6", "If we confess our sins, he is faithful."], ["God Is Love", "1 John 4:7-21", "Perfect love casts out fear."]]}, {"name": "2 John", "testament": "NT", "chapters": 1, "stories": [["Walk in Truth", "2 John 1", "Truth and love held together."]]}, {"name": "3 John", "testament": "NT", "chapters": 1, "stories": [["Gaius the Host", "3 John 1", "Supporting those who travel for the gospel."]]}, {"name": "Jude", "testament": "NT", "chapters": 1, "stories": [["Contend for the Faith", "Jude 1", "A faith once delivered to the saints."]]}, {"name": "Revelation", "testament": "NT", "chapters": 22, "stories": [["The Vision of Christ", "Revelation 1", "One like a son of man among the lampstands."], ["Letters to the Seven Churches", "Revelation 2-3", "Seven letters to seven real congregations."], ["The Throne Room", "Revelation 4-5", "Worthy is the Lamb who was slain."], ["The Seven Seals", "Revelation 6-8", "Seals opened and judgement released."], ["The Seven Trumpets", "Revelation 8-11", "Trumpets sound and the earth answers."], ["The Woman and the Dragon", "Revelation 12", "A war in heaven spills to the earth."], ["The Fall of Babylon", "Revelation 17-18", "The great city falls in an hour."], ["The White Throne", "Revelation 20", "Books opened and every deed judged."], ["The New Jerusalem", "Revelation 21", "He will wipe away every tear."], ["The River of Life", "Revelation 22", "Come, Lord Jesus."]]}];
+window.BIBLE_VIDEOS={"books": {"Genesis": {"id": "1WxJNP-WB24UTkdVeT9IX5cf9Hp22QCzl", "title": "The Book of Genesis EXPLAINED"}, "Exodus": {"id": "1Eq2aLFp63QqTR-7PjDTvJHAFtlL2mYy5", "title": "The Book of Exodus EXPLAINED"}}, "stories": {"Samson and Delilah": {"id": "1RA0UQB7G-BWShEhgyI31XSn-ON2nuXL1", "title": "Samson and Delilah EXPLAINED"}, "Psalm 23: The Good Shepherd": {"id": "1AR6ai8puiC8oU5_8y2EUwYRfQyjOfhBG", "title": "Psalm 23 · Motion Demo"}}};
+(function(){
+"use strict";
+var B=window.BIBLE_BOOKS, V=window.BIBLE_VIDEOS;
+var WA="2348164184314";
+var KEYL="bible_list", KEYW="bible_watched", KEYR="bible_requested";
+var list=read(KEYL,[]), watched=read(KEYW,[]), requested=read(KEYR,{});
+var tab="All", bookFilter="", q="", readyOnly=false, showList=false;
+
+function read(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
+function write(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m];});}
+var tEl=document.getElementById("toast"),tT;
+function toast(m){tEl.textContent=m;tEl.classList.add("on");clearTimeout(tT);tT=setTimeout(function(){tEl.classList.remove("on");},2600);}
+
+// flatten stories
+var ALL=[];
+B.forEach(function(bk){
+  bk.stories.forEach(function(s,ix){
+    ALL.push({key:bk.name+"|"+s[0],book:bk.name,testament:bk.testament,chapters:bk.chapters,title:s[0],ref:s[1],sum:s[2],ix:ix});
+  });
+});
+var byKey={};ALL.forEach(function(s){byKey[s.key]=s;});
+function videoFor(s){
+  if(V.stories[s.title])return V.stories[s.title];
+  if(V.books[s.book])return V.books[s.book];
+  return null;
+}
+function readyCount(){return ALL.filter(function(s){return !!videoFor(s);}).length;}
+
+function paintStats(){
+  var booksWith=B.filter(function(bk){return V.books[bk.name];}).length;
+  document.getElementById("stats").innerHTML=
+    '<div class="stat"><b>'+B.length+'</b>books</div>'+
+    '<div class="stat"><b>'+ALL.length+'</b>stories</div>'+
+    '<div class="stat"><b>'+readyCount()+'</b>ready to watch</div>'+
+    '<div class="stat"><b>'+Object.keys(requested).length+'</b>requested</div>';
+}
+
+function paintBookSel(){
+  var sel=document.getElementById("booksel");
+  sel.innerHTML='<option value="">All books</option>'+B.map(function(bk){
+    return '<option value="'+esc(bk.name)+'">'+esc(bk.name)+'</option>';
+  }).join("");
+  sel.value=bookFilter;
+}
+
+function match(s){
+  if(tab!=="All"&&s.testament!==tab)return false;
+  if(bookFilter&&s.book!==bookFilter)return false;
+  if(readyOnly&&!videoFor(s))return false;
+  if(showList&&list.indexOf(s.key)<0)return false;
+  if(q){
+    var hay=(s.title+" "+s.ref+" "+s.sum+" "+s.book).toLowerCase();
+    if(hay.indexOf(q.toLowerCase())<0)return false;
+  }
+  return true;
+}
+
+function cardHTML(s){
+  var v=videoFor(s), isW=watched.indexOf(s.key)>=0, inL=list.indexOf(s.key)>=0;
+  var badge = v? '<span class="badge ready">Ready</span>' : (requested[s.key]? '<span class="badge req">Requested</span>' : '');
+  return '<div class="card">'+
+    '<div class="t">'+esc(s.title)+'</div>'+
+    '<div class="r">'+esc(s.ref)+' '+badge+'</div>'+
+    '<div class="s">'+esc(s.sum)+'</div>'+
+    '<div class="act">'+
+      (v? '<button class="mini play" data-play="'+esc(s.key)+'">▶ Watch</button>'
+         : '<button class="mini" data-req="'+esc(s.key)+'">Request video</button>')+
+      '<button class="mini '+(inL?"done":"")+'" data-list="'+esc(s.key)+'">'+(inL?"In list":"+ List")+'</button>'+
+      (isW? '<button class="mini done" data-watch="'+esc(s.key)+'">✓ Watched</button>'
+          : '<button class="mini" data-watch="'+esc(s.key)+'">Mark seen</button>')+
+    '</div></div>';
+}
+
+function render(){
+  paintStats();
+  var box=document.getElementById("list");
+  var shown=ALL.filter(match);
+  if(!shown.length){
+    box.innerHTML='<p class="emptyp">Nothing matches that yet. Try a book name like Genesis, a story like the Prodigal Son, or a verse like Romans 8:28.</p>';
+    return;
+  }
+  // group by book in canonical order
+  var out="", current=null;
+  B.forEach(function(bk){
+    var items=shown.filter(function(s){return s.book===bk.name;});
+    if(!items.length)return;
+    var bv=V.books[bk.name];
+    out+='<div class="bookhead"><h2>'+esc(bk.name)+'</h2>'+
+      '<span class="badge '+(bk.testament==="OT"?"ot":"nt")+'">'+(bk.testament==="OT"?"Old Testament":"New Testament")+'</span>'+
+      '<span style="color:#8b97b8;font-size:11.5px">'+items.length+' '+(items.length===1?"entry":"entries")+'</span></div>';
+    if(bv){
+      out+='<div class="bookbanner"><div class="i"><b>'+esc(bv.title)+'</b>The whole book in one sitting</div>'+
+        '<button class="mini play" style="flex:0 0 auto" data-playbook="'+esc(bk.name)+'">▶ Play</button></div>';
+    }
+    out+='<div class="grid">'+items.map(cardHTML).join("")+'</div>';
+  });
+  box.innerHTML=out;
+  bind();
+}
+
+function bind(){
+  document.querySelectorAll("[data-play]").forEach(function(b){b.onclick=function(){play(b.dataset.play);};});
+  document.querySelectorAll("[data-playbook]").forEach(function(b){b.onclick=function(){playBook(b.dataset.playbook);};});
+  document.querySelectorAll("[data-req]").forEach(function(b){b.onclick=function(){request(b.dataset.req);};});
+  document.querySelectorAll("[data-list]").forEach(function(b){b.onclick=function(){toggleList(b.dataset.list);};});
+  document.querySelectorAll("[data-watch]").forEach(function(b){b.onclick=function(){toggleWatch(b.dataset.watch);};});
+  document.getElementById("listN").textContent=list.length;
+}
+
+function toggleList(k){
+  var i=list.indexOf(k);
+  if(i>=0){list.splice(i,1);toast("Removed from your list");}
+  else{list.push(k);toast("Saved to your list");}
+  write(KEYL,list);render();
+}
+function toggleWatch(k){
+  var i=watched.indexOf(k);
+  if(i>=0){watched.splice(i,1);toast("Marked unseen");}
+  else{watched.push(k);toast("Marked as watched");}
+  write(KEYW,watched);render();
+}
+function request(k){
+  var s=byKey[k];if(!s)return;
+  requested[k]=new Date().toISOString();write(KEYR,requested);
+  var msg="Hello Elisha, please make a video for: "+s.title+" ("+s.ref+"). Thank you.";
+  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank");
+  toast("Request sent · "+s.title);
+  render();
+}
+
+function openModal(title){
+  document.getElementById("mtitle").textContent=title;
+  document.getElementById("scrim").classList.add("on");
+  document.getElementById("modal").classList.add("on");
+}
+function closeModal(){
+  document.getElementById("scrim").classList.remove("on");
+  document.getElementById("modal").classList.remove("on");
+  document.getElementById("mframe").innerHTML="";
+  document.getElementById("mbody").innerHTML="";
+}
+function play(k){
+  var s=byKey[k],v=s&&videoFor(s);
+  if(!v)return;
+  openModal(v.title);
+  document.getElementById("mframe").innerHTML='<iframe src="https://drive.google.com/file/d/'+v.id+'/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>';
+  document.getElementById("mbody").innerHTML='<p><b style="color:#f6f4ef">'+esc(s.title)+'</b> · '+esc(s.ref)+'</p><p>'+esc(v.title)+'. If the player does not start, open it directly: https://drive.google.com/file/d/'+v.id+'/view</p>';
+}
+function playBook(bk){
+  var v=V.books[bk];if(!v)return;
+  openModal(v.title);
+  document.getElementById("mframe").innerHTML='<iframe src="https://drive.google.com/file/d/'+v.id+'/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>';
+  document.getElementById("mbody").innerHTML='<p>'+esc(v.title)+' · the whole book in one video.</p><p>Direct link: https://drive.google.com/file/d/'+v.id+'/view</p>';
+}
+document.getElementById("mclose").onclick=closeModal;
+document.getElementById("scrim").onclick=closeModal;
+
+// verse lookup
+function isVerse(t){return /^\s*[1-3]?\s*[a-z]{3,}\s*\d{1,3}(:\d{1,3}(-\d{1,3})?)?\s*$/i.test(t);}
+function lookupVerse(ref){
+  var box=document.getElementById("verseBox");
+  box.innerHTML='<div class="verse"><h3>Looking up '+esc(ref)+'</h3><div class="txt" style="color:#8b97b8">Fetching the verse…</div></div>';
+  fetch("https://bible-api.com/"+encodeURIComponent(ref)+"?translation=kjv")
+    .then(function(r){if(!r.ok)throw new Error("nf");return r.json();})
+    .then(function(d){
+      if(!d||!d.text)throw new Error("nf");
+      box.innerHTML='<div class="verse"><h3>'+esc(d.reference)+'</h3>'+
+        '<div class="txt">'+esc(d.text.trim())+'</div>'+
+        '<div class="ref">King James Version · '+esc(d.translation_name||"")+'</div>'+
+        '<div class="row"><button class="mini" id="reqVerse">Request this verse as a video</button>'+
+        '<button class="mini" id="closeVerse">Close</button></div></div>';
+      document.getElementById("closeVerse").onclick=function(){box.innerHTML="";};
+      document.getElementById("reqVerse").onclick=function(){
+        var msg="Hello Elisha, please make a video for "+d.reference+".";
+        window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank");
+        toast("Request sent · "+d.reference);
+      };
+    })
+    .catch(function(){
+      box.innerHTML='<div class="verse"><h3>'+esc(ref)+'</h3><div class="txt" style="color:#8b97b8">That reference did not load. Check the spelling, for example John 3:16 or Romans 8:28-30.</div>'+
+        '<div class="row"><button class="mini" id="closeVerse2">Close</button></div></div>';
+      document.getElementById("closeVerse2").onclick=function(){box.innerHTML="";};
+    });
+}
+
+document.getElementById("go").onclick=doSearch;
+document.getElementById("q").addEventListener("keydown",function(e){if(e.key==="Enter")doSearch();});
+function doSearch(){
+  var v=document.getElementById("q").value.trim();
+  q=v;
+  if(isVerse(v)){lookupVerse(v);}
+  else{document.getElementById("verseBox").innerHTML="";}
+  showList=false;document.getElementById("btnList").classList.remove("on");
+  render();
+}
+document.querySelectorAll("[data-t]").forEach(function(b){
+  b.onclick=function(){
+    tab=b.dataset.t;
+    document.querySelectorAll("[data-t]").forEach(function(x){x.classList.remove("on");});
+    b.classList.add("on");render();
+  };
+});
+document.getElementById("chipReady").onclick=function(){
+  readyOnly=!readyOnly;this.classList.toggle("on",readyOnly);render();
+};
+document.getElementById("booksel").onchange=function(){bookFilter=this.value;render();};
+document.getElementById("btnList").onclick=function(){
+  showList=!showList;this.classList.toggle("on",showList);
+  if(showList){q="";document.getElementById("q").value="";}
+  render();
+};
+
+paintBookSel();render();
+})();
+if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){
+  window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});
+}
+</script>
+</body>
+</html>
