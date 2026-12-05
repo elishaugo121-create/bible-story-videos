@@ -71,6 +71,7 @@ select.booksel{background:var(--panel);color:var(--paper);border:1px solid var(-
 .badge.nt{background:#16323a;color:#7fd8c8}
 .badge.ready{background:rgba(62,201,138,.14);color:var(--green);border:1px solid rgba(62,201,138,.35)}
 .badge.req{background:rgba(216,180,90,.12);color:var(--gold);border:1px solid rgba(216,180,90,.3)}
+.badge.book{background:rgba(120,150,220,.12);color:#9db4e8;border:1px solid rgba(120,150,220,.3)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:10px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px;display:flex;flex-direction:column;gap:6px;transition:.15s}
 .card:hover{border-color:#3a4a7a;transform:translateY(-1px)}
@@ -191,13 +192,15 @@ function videoFor(s){
   return null;
 }
 function readyCount(){return ALL.filter(function(s){return !!videoFor(s);}).length;}
+function ownCount(){return ALL.filter(function(s){return !!V.stories[s.title];}).length;}
 
 function paintStats(){
   var booksWith=B.filter(function(bk){return V.books[bk.name];}).length;
   document.getElementById("stats").innerHTML=
     '<div class="stat"><b>'+B.length+'</b>books</div>'+
     '<div class="stat"><b>'+ALL.length+'</b>stories</div>'+
-    '<div class="stat"><b>'+readyCount()+'</b>ready to watch</div>'+
+    '<div class="stat"><b>'+ownCount()+'</b>own film</div>'+
+    '<div class="stat"><b>'+readyCount()+'</b>playable now</div>'+
     '<div class="stat"><b>'+Object.keys(requested).length+'</b>requested</div>';
 }
 
@@ -222,15 +225,21 @@ function match(s){
 }
 
 function cardHTML(s){
-  var v=videoFor(s), isW=watched.indexOf(s.key)>=0, inL=list.indexOf(s.key)>=0;
-  var badge = v? '<span class="badge ready">Ready</span>' : (requested[s.key]? '<span class="badge req">Requested</span>' : '');
+  var own=V.stories[s.title], bk=V.books[s.book];
+  var isW=watched.indexOf(s.key)>=0, inL=list.indexOf(s.key)>=0;
+  var badge = own? '<span class="badge ready">Ready</span>'
+            : (bk? '<span class="badge book">In book film</span>'
+            : (requested[s.key]? '<span class="badge req">Requested</span>' : ''));
+  var main;
+  if(own){ main='<button class="mini play" data-play="'+esc(s.key)+'">▶ Watch</button>'; }
+  else if(bk){ main='<button class="mini" data-playbook="'+esc(s.book)+'">▶ Book film</button>'+
+                    '<button class="mini" data-req="'+esc(s.key)+'">Request</button>'; }
+  else { main='<button class="mini" data-req="'+esc(s.key)+'">Request video</button>'; }
   return '<div class="card">'+
     '<div class="t">'+esc(s.title)+'</div>'+
     '<div class="r">'+esc(s.ref)+' '+badge+'</div>'+
     '<div class="s">'+esc(s.sum)+'</div>'+
-    '<div class="act">'+
-      (v? '<button class="mini play" data-play="'+esc(s.key)+'">▶ Watch</button>'
-         : '<button class="mini" data-req="'+esc(s.key)+'">Request video</button>')+
+    '<div class="act">'+ main +
       '<button class="mini '+(inL?"done":"")+'" data-list="'+esc(s.key)+'">'+(inL?"In list":"+ List")+'</button>'+
       (isW? '<button class="mini done" data-watch="'+esc(s.key)+'">✓ Watched</button>'
           : '<button class="mini" data-watch="'+esc(s.key)+'">Mark seen</button>')+
